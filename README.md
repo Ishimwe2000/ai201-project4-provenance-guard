@@ -23,7 +23,6 @@ Appeals travel a simpler path: POST /appeal looks up the `content_id`, updates t
 ## Setup
 
 ```bash
-git clone <repo-url>
 cd ai201-project4-provenance-guard
 python -m venv .venv
 source .venv/bin/activate
@@ -38,6 +37,13 @@ GROQ_API_KEY=your_key_here
 Run the server:
 ```bash
 python app.py
+```
+
+Test it:
+```bash
+curl -X POST http://127.0.0.1:5000/submit \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Your text here", "creator_id": "user-123"}'
 ```
 
 ---
